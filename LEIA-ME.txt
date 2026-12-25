@@ -1,0 +1,18 @@
+CHESS ACADEMY 1.1 — ADVERsÁRIOS
+
+PACOTE DE INTEGRAÇÃO: os dois arquivos oficiais do Stockfish NÃO estão no ZIP.
+Baixe os dois arquivos na listagem verificada:
+https://app.unpkg.com/stockfish@17.1.0/files/src
+Links para os arquivos brutos (abra e salve com os nomes originais):
+https://unpkg.com/stockfish@17.1.0/src/stockfish-17.1-lite-single-03e3232.js
+https://unpkg.com/stockfish@17.1.0/src/stockfish-17.1-lite-single-03e3232.wasm
+
+Na raiz do repositório ChessAcademy, substitua index.html e envie os dois arquivos acima, mais Stockfish-GPL-3.0.txt. Não renomeie os arquivos do motor. Faça commit na branch que o GitHub Pages publica. Aguarde o status da implantação no próprio GitHub e abra o site.
+
+A licença do motor é GPLv3. Fonte correspondente (tag v17.1.0, commit f9512ef), scripts de compilação e instruções de rede neural: https://github.com/nmrugg/stockfish.js/releases/tag/v17.1.0 e https://github.com/nmrugg/stockfish.js/tree/v17.1.0 . Mantenha o aviso e acesso ao código correspondente no site. A rede identificada pelo cabeçalho do build é nn-9067e33176e; confira os arquivos de rede e as instruções do upstream antes de redistribuir. Não altere o binário.
+
+A chave localStorage antiga foi preservada; backups v1 são aceitos e migrados quando salvos. Antes de atualizar, exporte um backup JSON da versão 1.0. A atualização não deve ser feita mudando o domínio ou o caminho do site.
+
+TESTES: Node --check; Chromium com viewport 375px, eventos de toque, armazenamento e Worker simulados. Passaram: migração de backup v1, histórico local, configuração de bots, UCI simulado, brancas/pretas, resposta ilegal rejeitada, retry, desfazer/reiniciar durante cálculo, cancelamento de mensagens antigas, modo local e ausência de rolagem horizontal. Motor de regras preservado. Não foi possível executar o Stockfish real, medir forças, testar Safari físico, implantação real ou armazenamento persistente no site. Capturas são do Chromium com Worker simulado.
+
+Os dois primeiros níveis usam alternativas MultiPV do motor dentro de limites de perda de avaliação, quando disponíveis. Demais níveis usam Skill Level e limites diferentes de busca. Não há Elo calibrado. Em nível máximo a força é limitada ao orçamento de busca e ao build Lite. Sem motor disponível, modo local funciona e modo bot mostra erro e opção de tentar novamente. Um Worker é criado por cálculo e encerrado ao final, para impedir respostas antigas; isso tem custo de inicialização. Sem IA generativa, sem professores nesta fase.
